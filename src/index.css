@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-cream: #FAF7F2;
+  --color-linen: #F2ECE1;
+  --color-espresso: #1F1C18;
+  --color-taupe: #6B6257;
+  --color-terracotta: #C85A32;
+  --color-sage: #3D6B58;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Subtle warm studio dot grid backdrop */
+.studio-grid-bg {
+  background-image: radial-gradient(rgba(31, 28, 24, 0.075) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.dark .studio-grid-bg {
+  background-image: radial-gradient(rgba(245, 239, 230, 0.065) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Marquee animation for core stack strip */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Zero-margin @page suppresses browser print header/footer (date, title, URL, page count) */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
